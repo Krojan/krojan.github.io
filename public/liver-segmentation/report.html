@@ -1,0 +1,1800 @@
+<!doctype html>
+<html>
+    <head>
+        <title>readme.liver-segmentation</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+        />
+
+        <style>
+            code[class*="language-"],
+            pre[class*="language-"] {
+                color: #333;
+                background: 0 0;
+                font-family:
+                    Consolas, "Liberation Mono", Menlo, Courier, monospace;
+                text-align: left;
+                white-space: pre;
+                word-spacing: normal;
+                word-break: normal;
+                word-wrap: normal;
+                line-height: 1.4;
+                -moz-tab-size: 8;
+                -o-tab-size: 8;
+                tab-size: 8;
+                -webkit-hyphens: none;
+                -moz-hyphens: none;
+                -ms-hyphens: none;
+                hyphens: none;
+            }
+            pre[class*="language-"] {
+                padding: 0.8em;
+                overflow: auto;
+                border-radius: 3px;
+                background: #f5f5f5;
+            }
+            :not(pre) > code[class*="language-"] {
+                padding: 0.1em;
+                border-radius: 0.3em;
+                white-space: normal;
+                background: #f5f5f5;
+            }
+            .token.blockquote,
+            .token.comment {
+                color: #969896;
+            }
+            .token.cdata {
+                color: #183691;
+            }
+            .token.doctype,
+            .token.macro.property,
+            .token.punctuation,
+            .token.variable {
+                color: #333;
+            }
+            .token.builtin,
+            .token.important,
+            .token.keyword,
+            .token.operator,
+            .token.rule {
+                color: #a71d5d;
+            }
+            .token.attr-value,
+            .token.regex,
+            .token.string,
+            .token.url {
+                color: #183691;
+            }
+            .token.atrule,
+            .token.boolean,
+            .token.code,
+            .token.command,
+            .token.constant,
+            .token.entity,
+            .token.number,
+            .token.property,
+            .token.symbol {
+                color: #0086b3;
+            }
+            .token.prolog,
+            .token.selector,
+            .token.tag {
+                color: #63a35c;
+            }
+            .token.attr-name,
+            .token.class,
+            .token.class-name,
+            .token.function,
+            .token.id,
+            .token.namespace,
+            .token.pseudo-class,
+            .token.pseudo-element,
+            .token.url-reference .token.variable {
+                color: #795da3;
+            }
+            .token.entity {
+                cursor: help;
+            }
+            .token.title,
+            .token.title .token.punctuation {
+                font-weight: 700;
+                color: #1d3e81;
+            }
+            .token.list {
+                color: #ed6a43;
+            }
+            .token.inserted {
+                background-color: #eaffea;
+                color: #55a532;
+            }
+            .token.deleted {
+                background-color: #ffecec;
+                color: #bd2c00;
+            }
+            .token.bold {
+                font-weight: 700;
+            }
+            .token.italic {
+                font-style: italic;
+            }
+            .language-json .token.property {
+                color: #183691;
+            }
+            .language-markup .token.tag .token.punctuation {
+                color: #333;
+            }
+            .language-css .token.function,
+            code.language-css {
+                color: #0086b3;
+            }
+            .language-yaml .token.atrule {
+                color: #63a35c;
+            }
+            code.language-yaml {
+                color: #183691;
+            }
+            .language-ruby .token.function {
+                color: #333;
+            }
+            .language-markdown .token.url {
+                color: #795da3;
+            }
+            .language-makefile .token.symbol {
+                color: #795da3;
+            }
+            .language-makefile .token.variable {
+                color: #183691;
+            }
+            .language-makefile .token.builtin {
+                color: #0086b3;
+            }
+            .language-bash .token.keyword {
+                color: #0086b3;
+            }
+            pre[data-line] {
+                position: relative;
+                padding: 1em 0 1em 3em;
+            }
+            pre[data-line] .line-highlight-wrapper {
+                position: absolute;
+                top: 0;
+                left: 0;
+                background-color: transparent;
+                display: block;
+                width: 100%;
+            }
+            pre[data-line] .line-highlight {
+                position: absolute;
+                left: 0;
+                right: 0;
+                padding: inherit 0;
+                margin-top: 1em;
+                background: hsla(24, 20%, 50%, 0.08);
+                background: linear-gradient(
+                    to right,
+                    hsla(24, 20%, 50%, 0.1) 70%,
+                    hsla(24, 20%, 50%, 0)
+                );
+                pointer-events: none;
+                line-height: inherit;
+                white-space: pre;
+            }
+            pre[data-line] .line-highlight:before,
+            pre[data-line] .line-highlight[data-end]:after {
+                content: attr(data-start);
+                position: absolute;
+                top: 0.4em;
+                left: 0.6em;
+                min-width: 1em;
+                padding: 0 0.5em;
+                background-color: hsla(24, 20%, 50%, 0.4);
+                color: #f4f1ef;
+                font: bold 65%/1.5 sans-serif;
+                text-align: center;
+                vertical-align: 0.3em;
+                border-radius: 999px;
+                text-shadow: none;
+                box-shadow: 0 1px #fff;
+            }
+            pre[data-line] .line-highlight[data-end]:after {
+                content: attr(data-end);
+                top: auto;
+                bottom: 0.4em;
+            }
+            html body {
+                font-family:
+                    "Helvetica Neue", Helvetica, "Segoe UI", Arial, freesans,
+                    sans-serif;
+                font-size: 16px;
+                line-height: 1.6;
+                color: #333;
+                background-color: #fff;
+                overflow: initial;
+                box-sizing: border-box;
+                word-wrap: break-word;
+            }
+            html body > :first-child {
+                margin-top: 0;
+            }
+            html body h1,
+            html body h2,
+            html body h3,
+            html body h4,
+            html body h5,
+            html body h6 {
+                line-height: 1.2;
+                margin-top: 1em;
+                margin-bottom: 16px;
+                color: #000;
+            }
+            html body h1 {
+                font-size: 2.25em;
+                font-weight: 300;
+                padding-bottom: 0.3em;
+            }
+            html body h2 {
+                font-size: 1.75em;
+                font-weight: 400;
+                padding-bottom: 0.3em;
+            }
+            html body h3 {
+                font-size: 1.5em;
+                font-weight: 500;
+            }
+            html body h4 {
+                font-size: 1.25em;
+                font-weight: 600;
+            }
+            html body h5 {
+                font-size: 1.1em;
+                font-weight: 600;
+            }
+            html body h6 {
+                font-size: 1em;
+                font-weight: 600;
+            }
+            html body h1,
+            html body h2,
+            html body h3,
+            html body h4,
+            html body h5 {
+                font-weight: 600;
+            }
+            html body h5 {
+                font-size: 1em;
+            }
+            html body h6 {
+                color: #5c5c5c;
+            }
+            html body strong {
+                color: #000;
+            }
+            html body del {
+                color: #5c5c5c;
+            }
+            html body a:not([href]) {
+                color: inherit;
+                text-decoration: none;
+            }
+            html body a {
+                color: #08c;
+                text-decoration: none;
+            }
+            html body a:hover {
+                color: #00a3f5;
+                text-decoration: none;
+            }
+            html body img {
+                max-width: 100%;
+            }
+            html body > p {
+                margin-top: 0;
+                margin-bottom: 16px;
+                word-wrap: break-word;
+            }
+            html body > ol,
+            html body > ul {
+                margin-bottom: 16px;
+            }
+            html body ol,
+            html body ul {
+                padding-left: 2em;
+            }
+            html body ol.no-list,
+            html body ul.no-list {
+                padding: 0;
+                list-style-type: none;
+            }
+            html body ol ol,
+            html body ol ul,
+            html body ul ol,
+            html body ul ul {
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+            html body li {
+                margin-bottom: 0;
+            }
+            html body li.task-list-item {
+                list-style: none;
+            }
+            html body li > p {
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+            html body .task-list-item-checkbox {
+                margin: 0 0.2em 0.25em -1.8em;
+                vertical-align: middle;
+            }
+            html body .task-list-item-checkbox:hover {
+                cursor: pointer;
+            }
+            html body blockquote {
+                margin: 16px 0;
+                font-size: inherit;
+                padding: 0 15px;
+                color: #5c5c5c;
+                background-color: #f0f0f0;
+                border-left: 4px solid #d6d6d6;
+            }
+            html body blockquote > :first-child {
+                margin-top: 0;
+            }
+            html body blockquote > :last-child {
+                margin-bottom: 0;
+            }
+            html body hr {
+                height: 4px;
+                margin: 32px 0;
+                background-color: #d6d6d6;
+                border: 0 none;
+            }
+            html body table {
+                margin: 10px 0 15px 0;
+                border-collapse: collapse;
+                border-spacing: 0;
+                display: block;
+                width: 100%;
+                overflow: auto;
+                word-break: normal;
+                word-break: keep-all;
+            }
+            html body table th {
+                font-weight: 700;
+                color: #000;
+            }
+            html body table td,
+            html body table th {
+                border: 1px solid #d6d6d6;
+                padding: 6px 13px;
+            }
+            html body dl {
+                padding: 0;
+            }
+            html body dl dt {
+                padding: 0;
+                margin-top: 16px;
+                font-size: 1em;
+                font-style: italic;
+                font-weight: 700;
+            }
+            html body dl dd {
+                padding: 0 16px;
+                margin-bottom: 16px;
+            }
+            html body code {
+                font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+                font-size: 0.85em;
+                color: #000;
+                background-color: #f0f0f0;
+                border-radius: 3px;
+                padding: 0.2em 0;
+            }
+            html body code::after,
+            html body code::before {
+                letter-spacing: -0.2em;
+                content: "\00a0";
+            }
+            html body pre > code {
+                padding: 0;
+                margin: 0;
+                word-break: normal;
+                white-space: pre;
+                background: 0 0;
+                border: 0;
+            }
+            html body .highlight {
+                margin-bottom: 16px;
+            }
+            html body .highlight pre,
+            html body pre {
+                padding: 1em;
+                overflow: auto;
+                line-height: 1.45;
+                border: #d6d6d6;
+                border-radius: 3px;
+            }
+            html body .highlight pre {
+                margin-bottom: 0;
+                word-break: normal;
+            }
+            html body pre code,
+            html body pre tt {
+                display: inline;
+                max-width: initial;
+                padding: 0;
+                margin: 0;
+                overflow: initial;
+                line-height: inherit;
+                word-wrap: normal;
+                background-color: transparent;
+                border: 0;
+            }
+            html body pre code:after,
+            html body pre code:before,
+            html body pre tt:after,
+            html body pre tt:before {
+                content: normal;
+            }
+            html body blockquote,
+            html body dl,
+            html body ol,
+            html body p,
+            html body pre,
+            html body ul {
+                margin-top: 0;
+                margin-bottom: 16px;
+            }
+            html body kbd {
+                color: #000;
+                border: 1px solid #d6d6d6;
+                border-bottom: 2px solid #c7c7c7;
+                padding: 2px 4px;
+                background-color: #f0f0f0;
+                border-radius: 3px;
+            }
+            @media print {
+                html body {
+                    background-color: #fff;
+                }
+                html body h1,
+                html body h2,
+                html body h3,
+                html body h4,
+                html body h5,
+                html body h6 {
+                    color: #000;
+                    page-break-after: avoid;
+                }
+                html body blockquote {
+                    color: #5c5c5c;
+                }
+                html body pre {
+                    page-break-inside: avoid;
+                }
+                html body table {
+                    display: table;
+                }
+                html body img {
+                    display: block;
+                    max-width: 100%;
+                    max-height: 100%;
+                }
+                html body code,
+                html body pre {
+                    word-wrap: break-word;
+                    white-space: pre;
+                }
+            }
+            .markdown-preview {
+                width: 100%;
+                height: 100%;
+                box-sizing: border-box;
+            }
+            .markdown-preview ul {
+                list-style: disc;
+            }
+            .markdown-preview ul ul {
+                list-style: circle;
+            }
+            .markdown-preview ul ul ul {
+                list-style: square;
+            }
+            .markdown-preview ol {
+                list-style: decimal;
+            }
+            .markdown-preview ol ol,
+            .markdown-preview ul ol {
+                list-style-type: lower-roman;
+            }
+            .markdown-preview ol ol ol,
+            .markdown-preview ol ul ol,
+            .markdown-preview ul ol ol,
+            .markdown-preview ul ul ol {
+                list-style-type: lower-alpha;
+            }
+            .markdown-preview .newpage,
+            .markdown-preview .pagebreak {
+                page-break-before: always;
+            }
+            .markdown-preview pre.line-numbers {
+                position: relative;
+                padding-left: 3.8em;
+                counter-reset: linenumber;
+            }
+            .markdown-preview pre.line-numbers > code {
+                position: relative;
+            }
+            .markdown-preview pre.line-numbers .line-numbers-rows {
+                position: absolute;
+                pointer-events: none;
+                top: 1em;
+                font-size: 100%;
+                left: 0;
+                width: 3em;
+                letter-spacing: -1px;
+                border-right: 1px solid #999;
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+            }
+            .markdown-preview pre.line-numbers .line-numbers-rows > span {
+                pointer-events: none;
+                display: block;
+                counter-increment: linenumber;
+            }
+            .markdown-preview
+                pre.line-numbers
+                .line-numbers-rows
+                > span:before {
+                content: counter(linenumber);
+                color: #999;
+                display: block;
+                padding-right: 0.8em;
+                text-align: right;
+            }
+            .markdown-preview pre[data-line] {
+                position: relative;
+                padding: 1em 0 1em 3em !important;
+            }
+            .markdown-preview pre[data-line] > code {
+                position: relative;
+                z-index: 1;
+            }
+            .markdown-preview pre[data-line] .line-numbers-rows {
+                z-index: 1;
+            }
+            .markdown-preview pre[data-line] .line-highlight-wrapper {
+                position: absolute;
+                top: 0;
+                left: 0;
+                background-color: transparent;
+                pointer-events: none;
+                display: block;
+                width: 100%;
+            }
+            .markdown-preview pre[data-line] .line-highlight {
+                position: absolute;
+                left: 0;
+                right: 0;
+                padding: inherit 0;
+                margin-top: 1em;
+                background: hsla(24, 20%, 50%, 0.08);
+                background: var(
+                    --line-highlight-background,
+                    linear-gradient(
+                        to right,
+                        hsla(24, 20%, 50%, 0.1) 70%,
+                        hsla(24, 20%, 50%, 0)
+                    )
+                );
+                line-height: inherit;
+                white-space: pre;
+            }
+            .markdown-preview pre[data-line] .line-highlight:before,
+            .markdown-preview pre[data-line] .line-highlight[data-end]:after {
+                content: attr(data-start);
+                position: absolute;
+                top: 0.4em;
+                left: 0.6em;
+                min-width: 1em;
+                padding: 0 0.5em;
+                background-color: hsla(24, 20%, 50%, 0.4);
+                color: #f4f1ef;
+                font: bold 65%/1.5 sans-serif;
+                text-align: center;
+                vertical-align: 0.3em;
+                border-radius: 999px;
+                text-shadow: none;
+            }
+            .markdown-preview pre[data-line] .line-highlight[data-end]:after {
+                content: attr(data-end);
+                top: auto;
+                bottom: 0.4em;
+            }
+            .markdown-preview .mathjax-exps .MathJax_Display {
+                text-align: center !important;
+            }
+            .markdown-preview:not([data-for="preview"])
+                .code-chunk
+                .code-chunk-btn-group {
+                display: none;
+            }
+            .markdown-preview:not([data-for="preview"]) .code-chunk .status {
+                display: none;
+            }
+            .markdown-preview:not([data-for="preview"])
+                .code-chunk
+                .output-div {
+                margin-bottom: 16px;
+            }
+            .markdown-preview .md-toc {
+                padding: 0;
+            }
+            .markdown-preview .md-toc .md-toc-details {
+                margin: 0;
+                padding: 0;
+                border: none;
+            }
+            .markdown-preview .md-toc ol.md-toc-ol {
+                margin: 0;
+                padding-left: 1.6em;
+            }
+            .markdown-preview .md-toc summary.md-toc-link-wrapper {
+                cursor: pointer;
+                list-style-position: outside;
+            }
+            .markdown-preview .md-toc summary.md-toc-link-wrapper::marker {
+                font-size: 0.85em;
+            }
+            .markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link {
+                display: inline;
+                padding: 0.25rem 0;
+            }
+            .markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,
+            .markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p {
+                display: inline;
+            }
+            .markdown-preview
+                .md-toc
+                .md-toc-link-wrapper.highlighted
+                .md-toc-link {
+                font-weight: 800;
+            }
+            .markdown-preview .md-toc .md-toc-link-wrapper[data-level="0"] {
+                margin-left: 12px;
+            }
+            .markdown-preview .md-toc .md-toc-link-wrapper[data-level="1"] {
+                margin-left: 28px;
+            }
+            .markdown-preview .md-toc .md-toc-link-wrapper[data-level="2"] {
+                margin-left: 44px;
+            }
+            .markdown-preview .md-toc .md-toc-link-wrapper[data-level="3"] {
+                margin-left: 60px;
+            }
+            .markdown-preview .md-toc .md-toc-link-wrapper[data-level="4"] {
+                margin-left: 76px;
+            }
+            .markdown-preview .md-toc .md-toc-link-wrapper[data-level="5"] {
+                margin-left: 80px;
+            }
+            .markdown-preview a.tag,
+            .markdown-preview a.tag:active,
+            .markdown-preview a.tag:link,
+            .markdown-preview a.tag:visited,
+            .markdown-preview span.tag:not(.token) {
+                display: inline-block;
+                background-color: var(
+                    --vscode-badge-background,
+                    rgba(127, 127, 127, 0.18)
+                );
+                color: var(--vscode-badge-foreground, currentColor);
+                border-radius: 2em;
+                font-size: 0.85em;
+                font-weight: 500;
+                padding: 0.05em 0.55em;
+                line-height: 1.5;
+                white-space: nowrap;
+                text-decoration: none;
+                text-shadow: none;
+                box-shadow: none;
+                transition:
+                    background-color 0.12s ease,
+                    opacity 0.12s ease;
+            }
+            .markdown-preview a.tag {
+                cursor: pointer;
+            }
+            .markdown-preview a.tag:focus,
+            .markdown-preview a.tag:hover {
+                background-color: var(
+                    --vscode-badge-background,
+                    rgba(127, 127, 127, 0.32)
+                );
+                color: var(--vscode-badge-foreground, currentColor);
+                opacity: 0.85;
+                text-decoration: none;
+                outline: 0;
+            }
+            .markdown-preview .wikilink-embed-content {
+                border-left: 3px solid
+                    var(
+                        --vscode-textBlockQuote-border,
+                        rgba(128, 128, 128, 0.3)
+                    );
+                background: var(
+                    --vscode-textBlockQuote-background,
+                    rgba(128, 128, 128, 0.05)
+                );
+                margin: 0.5em 0;
+                padding: 0.5em 0.75em;
+                border-radius: 0 3px 3px 0;
+            }
+            .markdown-preview .wikilink-embed-content.wikilink-embed-error {
+                border-left-color: var(--vscode-errorForeground, #cf222e);
+                color: var(--vscode-errorForeground, #cf222e);
+                font-style: italic;
+                opacity: 0.8;
+            }
+            .markdown-preview .wikilink-embed-content h1:first-child,
+            .markdown-preview .wikilink-embed-content h2:first-child,
+            .markdown-preview .wikilink-embed-content h3:first-child,
+            .markdown-preview .wikilink-embed-content h4:first-child,
+            .markdown-preview .wikilink-embed-content h5:first-child,
+            .markdown-preview .wikilink-embed-content h6:first-child {
+                margin-top: 0.25em;
+            }
+            .markdown-preview .wikilink-embed-content .wikilink-embed-content {
+                margin: 0.25em 0;
+                padding: 0.25em 0.5em;
+            }
+            .markdown-preview .block-id {
+                display: none;
+            }
+            .scrollbar-style::-webkit-scrollbar {
+                width: 8px;
+            }
+            .scrollbar-style::-webkit-scrollbar-track {
+                border-radius: 10px;
+                background-color: transparent;
+            }
+            .scrollbar-style::-webkit-scrollbar-thumb {
+                border-radius: 5px;
+                background-color: var(
+                    --vscode-scrollbarSlider-background,
+                    rgba(150, 150, 150, 0.66)
+                );
+                border: 4px solid
+                    var(
+                        --vscode-scrollbarSlider-background,
+                        rgba(150, 150, 150, 0.66)
+                    );
+                background-clip: content-box;
+            }
+            .scrollbar-style::-webkit-scrollbar-thumb:hover {
+                background-color: var(
+                    --vscode-scrollbarSlider-hoverBackground,
+                    rgba(120, 120, 120, 0.66)
+                );
+            }
+            html body[for="html-export"]:not([data-presentation-mode]) {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                margin: 0;
+                padding: 0;
+                overflow: auto;
+            }
+            html
+                body[for="html-export"]:not([data-presentation-mode])
+                .markdown-preview {
+                position: relative;
+                top: 0;
+                min-height: 100vh;
+            }
+            @media screen and (min-width: 914px) {
+                html
+                    body[for="html-export"]:not([data-presentation-mode])
+                    .markdown-preview {
+                    padding: 2em calc(50% - 457px + 2em);
+                }
+            }
+            @media screen and (max-width: 914px) {
+                html
+                    body[for="html-export"]:not([data-presentation-mode])
+                    .markdown-preview {
+                    padding: 2em;
+                }
+            }
+            @media screen and (max-width: 450px) {
+                html
+                    body[for="html-export"]:not([data-presentation-mode])
+                    .markdown-preview {
+                    font-size: 14px !important;
+                    padding: 1em;
+                }
+            }
+            @media print {
+                html
+                    body[for="html-export"]:not([data-presentation-mode])
+                    #sidebar-toc-btn {
+                    display: none;
+                }
+            }
+            html
+                body[for="html-export"]:not([data-presentation-mode])
+                #sidebar-toc-btn {
+                position: fixed;
+                bottom: 8px;
+                left: 8px;
+                font-size: 28px;
+                cursor: pointer;
+                color: inherit;
+                z-index: 99;
+                width: 32px;
+                text-align: center;
+                opacity: 0.4;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                #sidebar-toc-btn {
+                opacity: 1;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 300px;
+                height: 100%;
+                padding: 32px 0 48px 0;
+                font-size: 14px;
+                box-shadow: 0 0 4px rgba(150, 150, 150, 0.33);
+                box-sizing: border-box;
+                overflow: auto;
+                background-color: inherit;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc::-webkit-scrollbar {
+                width: 8px;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc::-webkit-scrollbar-track {
+                border-radius: 10px;
+                background-color: transparent;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc::-webkit-scrollbar-thumb {
+                border-radius: 5px;
+                background-color: var(
+                    --vscode-scrollbarSlider-background,
+                    rgba(150, 150, 150, 0.66)
+                );
+                border: 4px solid
+                    var(
+                        --vscode-scrollbarSlider-background,
+                        rgba(150, 150, 150, 0.66)
+                    );
+                background-clip: content-box;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc::-webkit-scrollbar-thumb:hover {
+                background-color: var(
+                    --vscode-scrollbarSlider-hoverBackground,
+                    rgba(120, 120, 120, 0.66)
+                );
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                a {
+                text-decoration: none;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc {
+                padding: 0 16px;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                .md-toc-details {
+                margin: 0;
+                padding: 0;
+                border: none;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                ol.md-toc-ol {
+                margin: 0;
+                padding-left: 1.6em;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                .md-toc-link-wrapper
+                .md-toc-link {
+                display: inline;
+                padding: 0.25rem 0;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                .md-toc-link-wrapper
+                .md-toc-link
+                div,
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                .md-toc-link-wrapper
+                .md-toc-link
+                p {
+                display: inline;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                .md-toc-link-wrapper.highlighted
+                .md-toc-link {
+                font-weight: 800;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                .md-toc-link-wrapper[data-level="0"] {
+                padding-left: 0;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                .md-toc-link-wrapper[data-level="1"] {
+                padding-left: 16px;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                .md-toc-link-wrapper[data-level="2"] {
+                padding-left: 32px;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                .md-toc-link-wrapper[data-level="3"] {
+                padding-left: 48px;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                .md-toc-link-wrapper[data-level="4"] {
+                padding-left: 64px;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .md-sidebar-toc
+                .md-toc
+                .md-toc-link-wrapper[data-level="5"] {
+                padding-left: 80px;
+            }
+            html
+                body[for="html-export"]:not(
+                    [data-presentation-mode]
+                )[html-show-sidebar-toc]
+                .markdown-preview {
+                left: 300px;
+                width: calc(100% - 300px);
+                padding: 2em calc(50% - 457px - 300px / 2);
+                margin: 0;
+                box-sizing: border-box;
+            }
+            @media screen and (max-width: 1274px) {
+                html
+                    body[for="html-export"]:not(
+                        [data-presentation-mode]
+                    )[html-show-sidebar-toc]
+                    .markdown-preview {
+                    padding: 2em;
+                }
+            }
+            @media screen and (max-width: 450px) {
+                html
+                    body[for="html-export"]:not(
+                        [data-presentation-mode]
+                    )[html-show-sidebar-toc]
+                    .markdown-preview {
+                    width: 100%;
+                }
+            }
+            html
+                body[for="html-export"]:not([data-presentation-mode]):not(
+                    [html-show-sidebar-toc]
+                )
+                .markdown-preview {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            html
+                body[for="html-export"]:not([data-presentation-mode]):not(
+                    [html-show-sidebar-toc]
+                )
+                .md-sidebar-toc {
+                display: none;
+            }
+            :where(html:has(> body[data-preview-theme="dark"])) {
+                --pele-bg: #100f0f;
+                --pele-fg: #cecdc3;
+                --pele-muted: #878580;
+                --pele-line: #cecdc3;
+                --pele-surface: #1c1b1a;
+                --pele-surface-alt: #282726;
+                --pele-border: #403e3c;
+                --pele-accent: #4385be;
+                --pele-critical: #d14d41;
+            }
+            /* Please visit the URL below for more information: */
+            /*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+        </style>
+    </head>
+    <body for="html-export">
+        <div class="crossnote markdown-preview">
+            <h1
+                id="liver-and-tumor-segmentation-from-ct-volumes-using-3d-u-net-a-brief-technical-report"
+            >
+                Liver and Tumor Segmentation from CT Volumes Using 3D U-Net: A
+                Brief Technical Report
+            </h1>
+            <h2 id="1-abstract">1. Abstract</h2>
+            <p>
+                This report presents a 3D deep learning pipeline for automated
+                liver and hepatic tumor segmentation from contrast-enhanced CT
+                volumes, built on the Medical Segmentation Decathlon liver
+                dataset. A 3D U-Net architecture was trained to classify each
+                voxel into one of three classes: background, liver, and cancer
+                (tumor). The pipeline includes spacing normalization, foreground
+                cropping, patch-based training with foreground-biased sampling,
+                and sliding-window inference for full-volume evaluation. The
+                model was trained on 50 volumes and validated on 15 volumes
+                using a single fixed split, achieving a mean validation Dice
+                score of 0.837 for the liver class. Tumor segmentation remained
+                substantially more difficult, with a Dice score of 0.0026,
+                reflecting the challenge posed by severe class imbalance and
+                small lesion size. This report documents the technical pipeline,
+                challenges encountered during development, and directions for
+                improving tumor-level performance.
+            </p>
+            <h2 id="2-problem-trying-to-solve">2. Problem Trying to Solve</h2>
+            <p>
+                Manual segmentation of the liver and liver tumors from CT scans
+                is a time-consuming, expert-dependent task that is critical for
+                diagnosis, treatment planning, and monitoring of hepatocellular
+                carcinoma and metastatic liver disease. Automating this process
+                via deep learning can reduce radiologist workload and improve
+                consistency of measurements (e.g., tumor volume tracking over
+                time).
+            </p>
+            <p>
+                The specific task addressed in this project is
+                <strong>voxel-wise 3D semantic segmentation</strong> of
+                abdominal CT volumes into three classes:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Label</th>
+                        <th>Class</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>0</td>
+                        <td>Background</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Liver</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Cancer (tumor)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                This is a challenging segmentation problem for two main reasons:
+            </p>
+            <ol>
+                <li>
+                    <strong>Severe class imbalance.</strong> Background occupies
+                    the overwhelming majority of each CT volume; liver occupies
+                    a moderate fraction; tumor tissue occupies a very small
+                    fraction, often only a few cubic centimeters within a much
+                    larger liver volume.
+                </li>
+                <li>
+                    <strong>Variable acquisition parameters.</strong> CT volumes
+                    in the dataset differ in voxel spacing, slice thickness, and
+                    volume dimensions across patients and scanners, requiring
+                    careful preprocessing before volumes can be compared or
+                    batched together.
+                </li>
+            </ol>
+            <h2 id="3-architecture">3. Architecture</h2>
+            <h3 id="31-dataset">3.1 Dataset</h3>
+            <p>
+                The
+                <a href="http://medicaldecathlon.com/"
+                    >Medical Segmentation Decathlon</a
+                >
+                liver dataset was used, structured per its standard
+                <code>dataset.json</code> format, with volumes
+                (<code>imagesTr</code>) and voxel-wise labels
+                (<code>labelsTr</code>) in NIfTI (<code>.nii.gz</code>) format.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Split</th>
+                        <th>Samples</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Training</td>
+                        <td>50</td>
+                    </tr>
+                    <tr>
+                        <td>Validation</td>
+                        <td>15</td>
+                    </tr>
+                    <tr>
+                        <td>Split strategy</td>
+                        <td>
+                            Single fixed train/validation split (no
+                            cross-validation)
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                Each volume is a 3D CT scan (modality: CT), paired with a
+                segmentation mask using the three labels described above.
+            </p>
+            <h3 id="32-architecture-overview">3.2 Architecture Overview</h3>
+            <p><img src="./sample/architecture.png" alt="Architecture" /></p>
+            <h3 id="33-preprocessing-details">3.3 Preprocessing Details</h3>
+            <p>
+                <strong>Voxel spacing.</strong> CT scans from different
+                scanners/protocols have non-uniform physical spacing between
+                slices (slice thickness) and within a slice (pixel spacing). All
+                volumes were resampled to a common target spacing
+                (<code>pixdim</code>) prior to training, so that one voxel
+                corresponds to the same physical distance across every patient.
+            </p>
+            <p>Two spacing configurations were empirically compared:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Configuration</th>
+                        <th><code>pixdim</code> (x, y, z) mm</th>
+                        <th>Liver Dice</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Fine z-spacing</td>
+                        <td>(1.5, 1.5, 1.0)</td>
+                        <td><strong>0.837</strong> (best)</td>
+                    </tr>
+                    <tr>
+                        <td>Coarse z-spacing</td>
+                        <td>(1.5, 1.5, 2.0)</td>
+                        <td>Lower (not retained)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                The finer z-spacing (1.0 mm) was retained for the reported
+                results, as it produced a measurably higher liver Dice score
+                than the coarser alternative, despite the additional
+                computational cost of larger resampled volumes.
+            </p>
+            <p>
+                <strong>Intensity normalization.</strong> CT intensities
+                (Hounsfield units) were clipped to a fixed range and linearly
+                rescaled to <code>[0, 1]</code> to standardize input intensity
+                distribution across scans.
+            </p>
+            <p>
+                <strong>Foreground cropping.</strong> Empty air/background
+                regions surrounding the body were cropped away prior to patch
+                extraction, reducing unnecessary computation on empty voxels.
+            </p>
+            <h3 id="34-patch-extraction-and-augmentation-training-only">
+                3.4 Patch Extraction and Augmentation (Training Only)
+            </h3>
+            <p>
+                Since 3D volumes are resource intensive, the model was trained
+                on fixed-size 3D patches rather than full volumes.
+            </p>
+            <ul>
+                <li><strong>Patch size:</strong> 128 × 128 × 64 voxels</li>
+                <li>
+                    <strong>Sampling strategy:</strong> Foreground-biased random
+                    cropping (positive:negative ratio 1:1), extracting 4 patches
+                    per volume per training pass, ensuring the model is
+                    regularly exposed to liver and tumor regions despite their
+                    relative scarcity within the full volume.
+                </li>
+                <li>
+                    <strong>Augmentation:</strong> Independent random flips
+                    along each spatial axis (probability 0.10 each) and random
+                    90° rotations (probability 0.10), applied after patch
+                    extraction to increase effective training diversity given
+                    the limited dataset size. Increasing the probability from
+                    0.1 to 0.5 resulted in a lower Dice score (0.787).
+                    Therefore, a probability of 0.1 was retained.
+                </li>
+            </ul>
+            <h3 id="35-model-architecture--3d-u-net">
+                3.5 Model Architecture — 3D U-Net
+            </h3>
+            <p>A 3D U-Net was implemented using the MONAI framework.</p>
+            <p><img src="./sample/U-Net.png" alt="U-Net Architecture" /></p>
+            <p>
+                <strong>Loss function.</strong> A combined Dice + Cross-Entropy
+                loss (<code>DiceCELoss</code>) was used, with the background
+                channel excluded from the Dice component to prevent the dominant
+                background class from diluting the training signal on the
+                clinically relevant liver and tumor classes. Unlike DiceLoss,
+                DiceCELoss provides stable gradient, preventing vanishing
+                gradient due to lack of foreground(liver or tumor) voxels in
+                training patch. <code>squared_pred=True</code> helps convergence
+                in imabalanced dataset.
+            </p>
+            <pre
+                data-role="codeBlock"
+                data-info="python"
+                class="language-python python"
+            ><code>loss_function <span class="token operator">=</span> DiceCELoss<span class="token punctuation">(</span>
+    softmax<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+    to_onehot_y<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+    include_background<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">,</span>
+    squared_pred<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+</code></pre>
+            <p>
+                <strong>Evaluation metric.</strong> Segmentation performance was
+                measured using the Dice similarity coefficient, computed both as
+                an overall mean (liver + cancer combined) and per-class (liver
+                and cancer reported separately), to characterize performance on
+                each class independently given their differing difficulty:
+            </p>
+            <pre
+                data-role="codeBlock"
+                data-info="python"
+                class="language-python python"
+            ><code>dice_metric <span class="token operator">=</span> DiceMetric<span class="token punctuation">(</span>include_background<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">,</span> reduction<span class="token operator">=</span><span class="token string">"mean"</span><span class="token punctuation">)</span>
+dice_metric_per_class <span class="token operator">=</span> DiceMetric<span class="token punctuation">(</span>include_background<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">,</span> reduction<span class="token operator">=</span><span class="token string">"mean_batch"</span><span class="token punctuation">)</span>
+</code></pre>
+            <p>
+                <strong>Inference.</strong> Since the model was trained on
+                fixed-size patches but validation/inference required full-volume
+                predictions, sliding-window inference was used to stitch
+                per-patch predictions into a complete volume-level segmentation,
+                using Gaussian-weighted blending in overlapping window regions
+                to reduce edge artifacts.
+            </p>
+            <p><strong>Sliding window configuration.</strong></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ROI size</td>
+                        <td>128 × 128 × 64 (matches training patch size)</td>
+                    </tr>
+                    <tr>
+                        <td>Overlap</td>
+                        <td>
+                            0.1 (reduced from default to decrease inference
+                            time)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>sw_batch_size</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Blending mode</td>
+                        <td>Gaussian-weighted/constant</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3 id="36-training-configuration">3.6 Training Configuration</h3>
+            <p>
+                The model was trained for a maximum of 100 epochs using the
+                following configuration. Model performance was evaluated at
+                5-epoch intervals, with a patience of 15 epochs. As no further
+                improvement was observed within the patience period, training
+                was terminated at epoch 45. The checkpoint corresponding to
+                epoch 45 was subsequently used for evaluation.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Configuration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Maximum epochs</td>
+                        <td>100</td>
+                    </tr>
+                    <tr>
+                        <td>Stopping epoch</td>
+                        <td>45</td>
+                    </tr>
+                    <tr>
+                        <td>Evaluation interval</td>
+                        <td>Every 5 epochs</td>
+                    </tr>
+                    <tr>
+                        <td>Early-stopping patience</td>
+                        <td>15 epochs</td>
+                    </tr>
+                    <tr>
+                        <td>Batch size</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Learning rate</td>
+                        <td>
+                            <span class="katex"
+                                ><span class="katex-mathml"
+                                    ><math
+                                        xmlns="http://www.w3.org/1998/Math/MathML"
+                                        ><semantics
+                                            ><mrow
+                                                ><mn>1</mn><mo>×</mo
+                                                ><msup
+                                                    ><mn>10</mn
+                                                    ><mrow
+                                                        ><mo>−</mo
+                                                        ><mn>5</mn></mrow
+                                                    ></msup
+                                                ></mrow
+                                            ><annotation
+                                                encoding="application/x-tex"
+                                                >1 \times 10^{-5}</annotation
+                                            ></semantics
+                                        ></math
+                                    ></span
+                                ><span class="katex-html" aria-hidden="true"
+                                    ><span class="katex-base"
+                                        ><span
+                                            class="katex-strut"
+                                            style="
+                                                height: 0.7278em;
+                                                vertical-align: -0.0833em;
+                                            "
+                                        ></span
+                                        ><span class="mord">1</span
+                                        ><span
+                                            class="mspace"
+                                            style="margin-right: 0.2222em"
+                                        ></span
+                                        ><span class="mbin">×</span
+                                        ><span
+                                            class="mspace"
+                                            style="margin-right: 0.2222em"
+                                        ></span></span
+                                    ><span class="katex-base"
+                                        ><span
+                                            class="katex-strut"
+                                            style="height: 0.8141em"
+                                        ></span
+                                        ><span class="mord">1</span
+                                        ><span class="mord"
+                                            ><span class="mord">0</span
+                                            ><span class="msupsub"
+                                                ><span class="vlist-t"
+                                                    ><span class="vlist-r"
+                                                        ><span
+                                                            class="vlist"
+                                                            style="
+                                                                height: 0.8141em;
+                                                            "
+                                                            ><span
+                                                                style="
+                                                                    top: -3.063em;
+                                                                    margin-right: 0.05em;
+                                                                "
+                                                                ><span
+                                                                    class="pstrut"
+                                                                    style="
+                                                                        height: 2.7em;
+                                                                    "
+                                                                ></span
+                                                                ><span
+                                                                    class="katex-sizing reset-size6 size3 mtight"
+                                                                    ><span
+                                                                        class="mord mtight"
+                                                                        ><span
+                                                                            class="mord mtight"
+                                                                            >−</span
+                                                                        ><span
+                                                                            class="mord mtight"
+                                                                            >5</span
+                                                                        ></span
+                                                                    ></span
+                                                                ></span
+                                                            ></span
+                                                        ></span
+                                                    ></span
+                                                ></span
+                                            ></span
+                                        ></span
+                                    ></span
+                                ></span
+                            >
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Optimizer</td>
+                        <td>Adam</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3 id="36-system-configuration-table">
+                3.6 System Configuration Table
+            </h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Configuration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>OS</td>
+                        <td>Windows 10 Home Single Language, 64-bit</td>
+                    </tr>
+                    <tr>
+                        <td>CPU</td>
+                        <td>Intel Core i9-14900HX</td>
+                    </tr>
+                    <tr>
+                        <td>RAM</td>
+                        <td>16 GB</td>
+                    </tr>
+                    <tr>
+                        <td>GPU</td>
+                        <td>NVIDIA GeForce RTX 4070 Laptop GPU</td>
+                    </tr>
+                    <tr>
+                        <td>GPU VRAM</td>
+                        <td>8 GB</td>
+                    </tr>
+                    <tr>
+                        <td>PyTorch</td>
+                        <td>2.13.0+cu130</td>
+                    </tr>
+                    <tr>
+                        <td>CUDA runtime</td>
+                        <td>13.0</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3 id="38-problems-encountered-and-solutions">
+                3.8 Problems Encountered and Solutions
+            </h3>
+            <p>
+                Several practical engineering challenges arose during pipeline
+                development, summarized below.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Problem</th>
+                        <th>Cause</th>
+                        <th>Solution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            Manual slice-count truncation lost anatomical
+                            structure and reintroduced label-scaling errors on
+                            save
+                        </td>
+                        <td>
+                            Fixed-size slicing
+                            (<code>data[:,:,:min_slices]</code>) was applied
+                            directly to raw NIfTI arrays, requiring manual
+                            re-saving of files
+                        </td>
+                        <td>
+                            Replaced manual cropping with MONAI's
+                            dictionary-based dataset/transform pipeline (<code
+                                >LoadImaged</code
+                            >
+                            + <code>RandCropByPosNegLabeld</code>), which
+                            performs correctly-shaped patch sampling on-the-fly
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Non-uniform slice counts across patients</td>
+                        <td>
+                            Varying CT slice thickness meant equal slice
+                            <em>counts</em> did not represent equal physical
+                            <em>coverage</em>
+                        </td>
+                        <td>
+                            Adopted MONAI's <code>Spacingd</code> transform to
+                            resample all volumes to a common physical voxel
+                            spacing before patch extraction
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Non-integer label values after resizing</td>
+                        <td>
+                            Validation pipeline's <code>Resized</code> transform
+                            used the default (smooth) interpolation mode on
+                            label data instead of nearest-neighbor
+                        </td>
+                        <td>
+                            Explicitly set
+                            <code>mode=("trilinear", "nearest")</code> on all
+                            transforms
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Inconsistent patch shapes after switching to coarser
+                            voxel spacing
+                        </td>
+                        <td>
+                            Some volumes, after resampling to coarser spacing,
+                            became smaller than the fixed patch size in one
+                            dimension
+                        </td>
+                        <td>
+                            Added <code>SpatialPadd</code> to guarantee a
+                            minimum volume size before patch cropping, combined
+                            with <code>allow_smaller=True</code> in the cropping
+                            transform
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Slow full-volume validation (sliding-window
+                            inference)
+                        </td>
+                        <td>
+                            Full CT volumes (up to ~478 voxels in one dimension)
+                            required a large number of overlapping sliding
+                            windows per validation pass
+                        </td>
+                        <td>
+                            Reduced window overlap, tuned
+                            <code>sw_batch_size</code>, and validated at reduced
+                            frequency (every N epochs) rather than every epoch
+                            to manage computational cost
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Misleading slice selection during visual inspection
+                        </td>
+                        <td>
+                            Manual slice-selection logic produced slice index
+                            which didn't contain any foreground voxels. Applying
+                            sum across raw label class values (0, 1, 2)
+                            generated biased selection toward the numerically
+                            larger cancer label regardless of actual area
+                        </td>
+                        <td>
+                            Corrected slice-scoring logic to count foreground
+                            pixels via boolean masking, independent of class
+                            value
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <h2 id="4-observations">4. Observations</h2>
+            <ul>
+                <li>
+                    The preprocessing pipeline, observed on one instance of
+                    random transformation, substantially reduced class imbalance
+                    by increasing the proportion of liver and tumor voxels
+                    relative to total volume, with liver voxels increasing from
+                    2.37% to 18.51% and tumor voxels from 0.12% to 0.66%, while
+                    tumor voxels still constituting less than 1% of the training
+                    volume.
+                </li>
+                <li>
+                    The model achieved strong segmentation performance on the
+                    <strong>liver</strong> class (Dice ≈ 0.837), even on small
+                    number of epochs, indicating that the overall pipeline —
+                    spacing normalization, patch-based training, and
+                    sliding-window inference — is effective for large,
+                    well-defined anatomical structures.
+                </li>
+                <li>
+                    Tumor (<strong>cancer</strong>) segmentation performance was
+                    very poor (Dice ≈ 0.0026), despite foreground-biased patch
+                    sampling intended to expose the model to tumor regions more
+                    frequently. This is consistent with the known difficulty of
+                    small-lesion segmentation under severe class imbalance, and
+                    suggests the tumor class requires additional targeted
+                    intervention and larger training data beyond what was
+                    applied in this iteration.
+                </li>
+                <li>
+                    Finer z-axis voxel spacing (1.0 mm) outperformed coarser
+                    spacing (2.0 mm) for liver segmentation, suggesting that
+                    spatial resolution — particularly along the axis most
+                    affected by slice thickness variability — has a measurable
+                    impact on segmentation quality for this task.
+                </li>
+            </ul>
+            <h2 id="5-conclusion">5. Conclusion</h2>
+            <p>
+                This project implemented a complete, MONAI-based 3D U-Net
+                pipeline for liver and tumor segmentation from CT volumes,
+                covering data preprocessing, patch-based training with
+                class-imbalance-aware sampling, and full-volume sliding-window
+                inference.
+            </p>
+            <p>
+                <strong>Final reported metrics</strong> (validation set, single
+                fixed split, 15 volumes, 45 training epochs):
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th style="text-align: right">Dice Score</th>
+                        <th style="text-align: right">
+                            Voxel Proportion Before Preprocessing
+                        </th>
+                        <th style="text-align: right">
+                            Voxel Proportion After Preprocessing
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Foreground (liver + tumor)</td>
+                        <td style="text-align: right">0.5351</td>
+                        <td style="text-align: right">2.4996%</td>
+                        <td style="text-align: right">19.1826%</td>
+                    </tr>
+                    <tr>
+                        <td>Liver</td>
+                        <td style="text-align: right">
+                            <strong>0.837</strong>
+                        </td>
+                        <td style="text-align: right">2.3772%</td>
+                        <td style="text-align: right">
+                            <strong>18.5129%</strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Tumor</td>
+                        <td style="text-align: right">0.0026</td>
+                        <td style="text-align: right">0.1224%</td>
+                        <td style="text-align: right">0.6697%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                The results demonstrate that the pipeline is effective for
+                large, anatomically distinct structures (liver), achieving good
+                Dice scores. However, tumor segmentation remains an open problem
+                in this iteration, with and near-zero Dice less than 1 percent
+                training representation, indicating the model largely fails to
+                detect tumor regions.
+            </p>
+            <p><strong>Limitations:</strong></p>
+            <ul>
+                <li>
+                    The training dataset (50 volumes) is small relative to the
+                    full Medical Decathlon liver dataset (131 volumes);
+                    expanding the training set would likely improve
+                    generalization, particularly for the rare tumor class.
+                </li>
+                <li>
+                    Tumor-specific improvements to explore: increasing the
+                    positive-sampling ratio specifically toward tumor-containing
+                    patches or applying class-weighted loss terms.
+                </li>
+                <li>
+                    A single fixed train/validation split was used; k-fold
+                    cross-validation would provide a more statistically robust
+                    estimate of model performance given the limited dataset
+                    size.
+                </li>
+            </ul>
+            <hr />
+            <p>
+                <em
+                    >GPU: NVIDIA GeForce RTX 4070 Laptop GPU(CUDA). Framework:
+                    MONAI (PyTorch-based). Dataset: Medical Segmentation
+                    Decathlon, Liver (Task03_Liver).</em
+                >
+            </p>
+        </div>
+    </body>
+</html>
